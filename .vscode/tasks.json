@@ -1,0 +1,37 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "start-android-emulator",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-lc",
+        "SDK=${ANDROID_SDK_ROOT:-$HOME/Android/Sdk};\n# Если эмулятор уже запущен, ничего не делаем\nif ${SDK}/platform-tools/adb devices -l | grep -q 'emulator-5554\s\+device'; then echo 'emulator already running'; exit 0; fi;\n# Запускаем AVD если не запущен\nnohup ${SDK}/emulator/emulator -avd Pixel_8 -netdelay none -netspeed full >/tmp/emulator-pixel8.log 2>&1 &\n# Ждём пока появится в adb (макс 60s)\nfor i in $(seq 1 60); do if ${SDK}/platform-tools/adb devices -l | grep -q 'emulator-5554\s\+device'; then echo 'emulator ready'; exit 0; fi; sleep 1; done;\necho 'Timed out waiting for emulator'; exit 1"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "start-pixel-7a-emulator",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-lc",
+        "SDK=${ANDROID_SDK_ROOT:-$HOME/Android/Sdk};\n# Если устройство 127.0.0.1:6555 уже в adb, ничего не делаем\nif ${SDK}/platform-tools/adb devices -l | grep -q '^127.0.0.1:6555\s\+device'; then echo 'device already connected'; exit 0; fi;\n# Если AVD Pixel_7a существует — запустим его, иначе вернём подсказку\nif ${SDK}/emulator/emulator -list-avds | grep -q '^Pixel_7a$'; then nohup ${SDK}/emulator/emulator -avd Pixel_7a -netdelay none -netspeed full >/tmp/emulator-pixel7a.log 2>&1 & else echo 'AVD Pixel_7a not found; please create AVD named Pixel_7a or start the device manually.'; exit 1; fi;\n# Ждём пока появится устройство в adb (макс 60s)\nfor i in $(seq 1 60); do if ${SDK}/platform-tools/adb devices -l | grep -q '^127.0.0.1:6555\s\+device'; then echo 'device ready'; exit 0; fi; sleep 1; done;\necho 'Timed out waiting for 127.0.0.1:6555'; exit 1"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            }
+        }
+    ]
+}

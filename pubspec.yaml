@@ -1,0 +1,24 @@
+name: flutter_financial_dashboard
+description: "A new Flutter project."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  animated_toggle_switch: ^0.8.7
+  fl_chart: ^1.1.1
+  flutter:
+    sdk: flutter
+  path_provider: ^2.1.5
+  provider: ^6.1.5+1
+  shared_preferences: ^2.5.4
+
+dev_dependencies:
+  flutter_lints: ^5.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

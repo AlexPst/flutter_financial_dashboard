@@ -1,0 +1,65 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "flutter_financial_dashboard",
+            "request": "launch",
+            "type": "dart"
+        },
+        {
+            "name": "Flutter",
+            "type": "dart",
+            "request": "launch",
+            "program": "lib/main.dart"
+        },
+        {
+            "name": "flutter_financial_dashboard",
+            "request": "launch",
+            "type": "dart"
+        },
+        {
+            "name": "flutter_financial_dashboard (profile mode)",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "profile"
+        },
+        {
+            "name": "flutter_financial_dashboard (release mode)",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "release"
+        },
+        {
+            "name": "Flutter: Launch Pixel 7a (Emulator) — 127.0.0.1:6555 ✅",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main.dart",
+            "flutterMode": "debug",
+            "deviceId": "127.0.0.1:6555",
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "Flutter: Launch Pixel 8 (AVD) — emulator-5554 🔧",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main.dart",
+            "flutterMode": "debug",
+            "deviceId": "emulator-5554",
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "start-android-emulator"
+        },
+        {
+            "name": "Flutter: Launch Pixel 7a (Emulator) — 127.0.0.1:6555 🔧",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main.dart",
+            "flutterMode": "debug",
+            "deviceId": "127.0.0.1:6555",
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "start-pixel-7a-emulator"
+        }
+    ]
+}
