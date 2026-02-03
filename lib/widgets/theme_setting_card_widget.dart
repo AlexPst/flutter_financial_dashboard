@@ -21,6 +21,7 @@ class _ThemeSettingCardWidgetState extends State<ThemeSettingCardWidget> {
     final isDark = themeProvider.isDark;
     return Column(
       children: [
+        SizedBox(height: 34),
         Card(
           shadowColor: Colors.black,
           elevation: 2,

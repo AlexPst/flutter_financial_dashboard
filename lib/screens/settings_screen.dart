@@ -12,6 +12,8 @@ class SettingsScreen extends StatelessWidget {
       backgroundColor: Colors.white,
       body: Column(
         children: [
+          SizedBox(height: 16),
+
           ThemeSettingCardWidget(),
           SizedBox(height: 16),
           TextButton(
